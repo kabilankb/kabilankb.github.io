@@ -6,7 +6,7 @@
 <title>Kabilan KB | Robotics Engineer</title>
 <meta name="description" content="Kabilan KB, robotics engineer at General Motors. Open-source robot learning projects from Isaac Sim and Isaac Lab to Jetson AGX Orin, Jetson Thor and GB10.">
 <meta property="og:title" content="Kabilan KB | Robotics Engineer">
-<meta property="og:description" content="Open-source robot learning projects across Isaac Sim, Isaac Lab, Newton, LeRobot, GR00T, Cosmos, DreamZero, Long-WAM and Isaac 0.5 on Jetson and GB10, plus a local ROS 2 coding agent. Featured on the NVIDIA Blog.">
+<meta property="og:description" content="Open-source robot learning projects across Isaac Sim, Isaac Lab, Newton, LeRobot, GR00T, Cosmos, DreamZero, Long-WAM and Isaac 0.5 on Jetson and GB10, a one-compose reBot B601 setup and a local ROS 2 coding agent. Featured on the NVIDIA Blog.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kabilankb.github.io/media/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -203,35 +203,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <a class="btn" href="https://www.linkedin.com/in/kabilan-kb" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zM4.94 13.4V6.17H2.54v7.23h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm2.53 8.22h2.4V9.37c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.29 0-1.86.71-2.18 1.21v.03h-.02l.02-.03V6.17h-2.4c.03.68 0 7.23 0 7.23z"/></svg>LinkedIn</a>
         <a class="btn" href="https://x.com/kabilankb2003" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M12.6.75h2.45L9.7 6.87 16 15.25h-4.94l-3.87-5.07-4.43 5.07H.31l5.73-6.55L0 .75h5.06l3.5 4.63L12.6.75zm-.86 13.03h1.36L4.32 2.15H2.86l8.88 11.63z"/></svg>X</a>
       </div>
-      <a class="latest" href="#latest"><i></i>New: a local coding agent that writes, builds and tests ROS 2 packages on a Dell Pro Max GB10</a>
+      <a class="latest" href="#latest"><i></i>New: set up the reBot B601 arm with a single docker compose, teleop and live cameras in the browser</a>
     </div>
     <div class="photo-wrap"><img class="photo" src="media/kabilan.webp" alt="Portrait of Kabilan KB" width="270" height="270"></div>
   </div>
 
   <!-- Latest project, shown large with its demo video -->
   <section id="latest" aria-labelledby="latest-h">
-    <p class="eyebrow">Latest project · November 2026</p>
+    <p class="eyebrow">Latest project · December 2026</p>
     <div class="featured">
       <figure class="media">
-        <video src="media/p20.mp4" poster="media/p20.webp" muted loop playsinline preload="metadata" data-autoplay aria-label="OpenCode running the local fine-tuned Inkling 2 Mini writes package.xml, CMakeLists.txt and the header of a ROS 2 battery_monitor package"></video>
-        <figcaption>OpenCode on the local fine-tuned model writing a ROS 2 Jazzy battery_monitor package, real time. The clip ends before the build check.</figcaption>
+        <video src="media/p21.mp4" poster="media/p21.webp" muted loop playsinline preload="metadata" data-autoplay aria-label="Browser teleop page: the reBot B601-RS follower copies the reBot Arm 102 leader and puts a screwdriver into a toolbox, with the live camera and leader and follower joint angles beside it"></video>
+        <figcaption>The browser teleop page while the B601-RS follows the leader and puts a screwdriver into the toolbox. Real time.</figcaption>
       </figure>
       <div>
-        <h3 id="latest-h"><a href="https://kabilankb.github.io/ros2-inkling/" target="_blank" rel="noopener" style="color:inherit">ros2-inkling: a local ROS 2 coding agent</a></h3>
-        <p class="meta">Coding agent · Retrieval and a build loop on one Dell Pro Max GB10</p>
-        <p class="desc">You describe a ROS 2 package; an agent running Thinking Machines' Inkling 2 Mini on vLLM looks up official examples for Humble, Jazzy, Kilted or Lyrical (6,190 packages, files and tutorials from the ROS 2 docs, Nav2, MoveIt 2 and ros2_control), writes the package, builds it in that distro's Docker image, starts every node and launch file, and fixes it until it passes. It works with OpenCode or Claude Code, both on the local model.</p>
-        <p class="desc">I also LoRA fine-tuned the model on the ROS 2 code on a 2× RTX PRO 6000 Brev box. It decodes faster but scored lower than the base model on my 20-task benchmark with hidden behaviour checks, because it stopped reasoning; the base model stays the default. Most of the gain came from the tooling: on the same tasks, one-shot generation passed 4/10 and the agent 10/10 on build-and-start.</p>
+        <h3 id="latest-h"><a href="https://kabilankb.github.io/rebot-one-compose/" target="_blank" rel="noopener" style="color:inherit">reBot One Compose</a></h3>
+        <p class="meta">Robot setup · Seeed reBot B601 with one docker compose, on an NVIDIA GB10</p>
+        <p class="desc">One command, ./setup.sh, builds and starts a single container. It drives the reBot Arm 102 leader over USB and the B601 follower over CAN, streams the USB cameras, and serves a control page: connect, start teleop, pause with the space bar, disconnect. LeRobot, CUDA PyTorch, motorbridge and Seeed's B601 and leader plugins are all in the image, so the host needs nothing but Docker.</p>
+        <p class="desc">The first attempt didn't move the arm. The LeRobot fork's built-in B601 driver only speaks the Damiao motor protocol, and this arm is the B601-RS with RobStride motors, so connecting timed out. Pinging each motor ID on the CAN bus showed all seven answering the RobStride protocol; switching to Seeed's RS plugin, pinned and installed from source, fixed it. Next on the same compose file: dataset recording, VLA and world-model training, and an inference arena.</p>
         <div class="nums">
-          <div class="num"><b>18 / 20</b><span>tasks behave correctly under hidden checks (base model)</span></div>
-          <div class="num"><b>15 / 20</b><span>with the ROS 2 LoRA fine-tune</span></div>
-          <div class="num"><b>55 tok/s</b><span>fine-tuned vs 47 tok/s base, one request on the GB10</span></div>
-          <div class="num"><b>~$10</b><span>LoRA run, 36 min on 2× RTX PRO 6000 via Brev</span></div>
+          <div class="num"><b>1 command</b><span>writes .env, checks the hardware, builds and starts</span></div>
+          <div class="num"><b>49.6 Hz</b><span>leader to follower loop, about 6 ms per tick</span></div>
+          <div class="num"><b>7 / 7</b><span>RobStride motors found by a CAN ping script</span></div>
+          <div class="num"><b>30 fps</b><span>live MJPEG camera stream in the browser</span></div>
         </div>
-        <div class="chips"><span>Dell Pro Max GB10</span><span>Inkling 2 Mini</span><span>vLLM</span><span>ROS 2</span><span>OpenCode</span><span>Claude Code</span><span>Brev</span></div>
+        <div class="chips"><span>reBot B601-RS</span><span>LeRobot</span><span>Docker Compose</span><span>SocketCAN</span><span>RobStride</span><span>FastAPI</span><span>GB10</span></div>
         <div class="btns" style="margin-top:20px">
-          <a class="btn primary" href="https://kabilankb.github.io/ros2-inkling/" target="_blank" rel="noopener">Project page</a>
-          <a class="btn" href="https://github.com/kabilankb/ros2-inkling" target="_blank" rel="noopener">Code on GitHub</a>
-          <a class="btn" href="https://kabilankb.github.io/ros2-inkling/results.html" target="_blank" rel="noopener">Benchmark results</a>
+          <a class="btn primary" href="https://kabilankb.github.io/rebot-one-compose/" target="_blank" rel="noopener">Project page</a>
+          <a class="btn" href="https://github.com/kabilankb/rebot-one-compose" target="_blank" rel="noopener">Code on GitHub</a>
+          <a class="btn" href="https://kabilankb.github.io/rebot-one-compose/#setup" target="_blank" rel="noopener">Setup steps</a>
         </div>
       </div>
     </div>
@@ -243,6 +243,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p>Everything is open source, newest first. Each one lists what I measured, including when it didn't work.</p>
     </div>
     <div class="grid">
+
+      <article class="card">
+        <div class="thumb"><video src="media/p20.mp4" poster="media/p20.webp" muted loop playsinline preload="none" data-autoplay aria-label="OpenCode running the local fine-tuned Inkling 2 Mini writes package.xml, CMakeLists.txt and the header of a ROS 2 battery_monitor package"></video></div>
+        <div class="body">
+          <p class="date">Nov 2026</p>
+          <h3><a href="https://kabilankb.github.io/ros2-inkling/" target="_blank" rel="noopener">ros2-inkling: a local ROS 2 coding agent</a></h3>
+          <p class="kind">Coding agent with retrieval and a build loop on one Dell Pro Max GB10</p>
+          <p class="desc">Describe a ROS 2 package and an agent on Inkling 2 Mini (vLLM) looks up official examples for Humble, Jazzy, Kilted or Lyrical, writes the package, builds it in that distro's Docker image, starts every node and fixes it until it passes. Works with OpenCode or Claude Code on the local model.</p>
+          <ul><li>18/20 tasks pass hidden behaviour checks with the base model; 15/20 with my ROS 2 LoRA fine-tune, which stopped reasoning</li><li>One-shot generation 4/10 vs the agent 10/10 on build-and-start</li><li>LoRA run: ~$10, 36 min on 2× RTX PRO 6000 via Brev</li></ul>
+          <div class="chips"><span>Dell Pro Max GB10</span><span>Inkling 2 Mini</span><span>vLLM</span><span>ROS 2</span></div>
+          <div class="links"><a href="https://kabilankb.github.io/ros2-inkling/" target="_blank" rel="noopener">Project page ↗</a><a href="https://github.com/kabilankb/ros2-inkling" target="_blank" rel="noopener">GitHub ↗</a><a href="https://kabilankb.github.io/ros2-inkling/results.html" target="_blank" rel="noopener">Benchmark results ↗</a></div>
+        </div>
+      </article>
 
       <article class="card">
         <div class="thumb"><video src="media/p19.mp4" poster="media/p19.webp" muted loop playsinline preload="none" data-autoplay aria-label="Isaac 0.5 running on the Jetson AGX Thor drives a real SO-101 arm to grasp a yellow cube and drop it into an orange bin"></video><span class="cap">3× speed</span></div>
