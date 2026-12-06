@@ -218,7 +218,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </figure>
       <div>
         <h3 id="latest-h"><a href="https://kabilankb.github.io/rebot-one-compose/" target="_blank" rel="noopener" style="color:inherit">reBot One Compose</a></h3>
-        <p class="meta">Robot setup · Seeed reBot B601 with one docker compose, on an NVIDIA GB10</p>
+        <p class="meta">Robot setup · Seeed reBot B601 with one docker compose, on a Dell Pro Max with GB10</p>
         <p class="desc">One command, ./setup.sh, builds and starts a single container. It drives the reBot Arm 102 leader over USB and the B601 follower over CAN, streams the USB cameras, and serves a control page: connect, start teleop, pause with the space bar, disconnect. LeRobot, CUDA PyTorch, motorbridge and Seeed's B601 and leader plugins are all in the image, so the host needs nothing but Docker.</p>
         <p class="desc">The first attempt didn't move the arm. The LeRobot fork's built-in B601 driver only speaks the Damiao motor protocol, and this arm is the B601-RS with RobStride motors, so connecting timed out. Pinging each motor ID on the CAN bus showed all seven answering the RobStride protocol; switching to Seeed's RS plugin, pinned and installed from source, fixed it. Next on the same compose file: dataset recording, VLA and world-model training, and an inference arena.</p>
         <div class="nums">
