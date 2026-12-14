@@ -6,7 +6,7 @@
 <title>Kabilan KB | Robotics Engineer</title>
 <meta name="description" content="Kabilan KB, robotics engineer at General Motors. Open-source robot learning projects from Isaac Sim and Isaac Lab to Jetson AGX Orin, Jetson Thor and GB10.">
 <meta property="og:title" content="Kabilan KB | Robotics Engineer">
-<meta property="og:description" content="Open-source robot learning projects across Isaac Sim, Isaac Lab, Newton, LeRobot, GR00T, Cosmos, DreamZero, Long-WAM and Isaac 0.5 on Jetson and GB10, a one-compose reBot B601 setup and a local ROS 2 coding agent. Featured on the NVIDIA Blog.">
+<meta property="og:description" content="Open-source robot learning projects across Isaac Sim, Isaac Lab, Newton, LeRobot, GR00T, Cosmos, DreamZero, Long-WAM, Isaac 0.5 and Praxis-1 on Jetson and GB10, a one-compose reBot B601 setup and a local ROS 2 coding agent. Featured on the NVIDIA Blog.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kabilankb.github.io/media/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -243,6 +243,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p>Everything is open source, newest first. Each one lists what I measured, including when it didn't work.</p>
     </div>
     <div class="grid">
+
+      <article class="card">
+        <div class="thumb"><video src="media/p22.mp4" poster="media/p22.webp" muted loop playsinline preload="none" data-autoplay aria-label="Praxis-1 running on the Jetson AGX Thor drives a real SO-101 arm to put a black cube, then a yellow cube, into an orange box"></video><span class="cap">4× speed</span></div>
+        <div class="body">
+          <p class="date">Nov 2026</p>
+          <h3><a href="https://kabilankb.github.io/praxis-so101-thor/" target="_blank" rel="noopener">Praxis-1 on Jetson Thor · SO-101</a></h3>
+          <p class="kind">Runway's 27B world action model on a real arm, zero-shot</p>
+          <p class="desc">Runway's Praxis-1 (the SO-101 checkpoint, a 27B mixture of experts with ~3B active) served on a Jetson AGX Thor with NVFP4 experts, driving a LeRobot SO-101 from two cameras and a text instruction, with a browser dashboard. It predicts the next action chunk and the video it expects to see. I wrote a client wrapper so a USB camera dropping out no longer crashes the client and releases the arm.</p>
+          <ul><li>0.46 s per 24-row action chunk with 2 steps and no guidance; 4.2 s with the default 4 steps and video guidance 4.0</li><li>Zero-shot: both cubes into the box on video; taking them back out worked on later runs</li><li>Without text guidance it follows the scene more than the prompt; a ~14° joint calibration offset threw off grasps</li></ul>
+          <div class="chips"><span>Jetson AGX Thor</span><span>Praxis-1</span><span>LeRobot SO-101</span><span>NVFP4</span></div>
+          <div class="links"><a href="https://kabilankb.github.io/praxis-so101-thor/" target="_blank" rel="noopener">Project page ↗</a><a href="https://github.com/kabilankb/praxis-so101-thor" target="_blank" rel="noopener">GitHub ↗</a><a href="https://huggingface.co/runwayml/praxis-1-so101-nvfp4" target="_blank" rel="noopener">Model ↗</a></div>
+        </div>
+      </article>
 
       <article class="card">
         <div class="thumb"><video src="media/p20.mp4" poster="media/p20.webp" muted loop playsinline preload="none" data-autoplay aria-label="OpenCode running the local fine-tuned Inkling 2 Mini writes package.xml, CMakeLists.txt and the header of a ROS 2 battery_monitor package"></video></div>
